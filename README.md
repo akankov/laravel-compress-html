@@ -11,7 +11,7 @@ Laravel integration for [`akankov/html-min`](https://packagist.org/packages/akan
 ## Requirements
 
 - PHP `8.3.* || 8.4.* || 8.5.*`
-- Laravel 12.x or 13.x
+- Laravel `^12.74` or `^13.44.1`
 - `akankov/html-min` `^2.9`
 
 ## Install
