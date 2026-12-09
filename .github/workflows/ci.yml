@@ -44,17 +44,8 @@ jobs:
           key: composer-${{ matrix.php }}-${{ matrix.laravel }}-${{ hashFiles('composer.json') }}
           restore-keys: composer-${{ matrix.php }}-${{ matrix.laravel }}-
 
-      - name: Constrain Laravel version
-        run: |
-          composer require \
-            "illuminate/support:$LARAVEL_VERSION" \
-            "illuminate/contracts:$LARAVEL_VERSION" \
-            "illuminate/http:$LARAVEL_VERSION" \
-            "illuminate/view:$LARAVEL_VERSION" \
-            --no-update
-
       - name: Install dependencies
-        run: composer update --prefer-dist --no-interaction --no-progress
+        run: composer update --with "laravel/framework:$LARAVEL_VERSION" --prefer-dist --no-interaction --no-progress
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit
